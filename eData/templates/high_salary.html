@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+    <title>High Salary Employees</title>
+
+</head>
+
+<body>
+
+<a href="{% url 'add_employee' %}">
+    Add employee
+</a> |
+
+<a href="{% url 'high_salary' %}">
+    High salary employees
+</a>
+
+<hr>
+
+<h1>Employees with Salary Greater Than 50,000</h1>
+
+<table border="1">
+
+    <tr>
+
+        <th>Name</th>
+
+        <th>Email</th>
+
+        <th>Phone</th>
+
+        <th>Hired Date</th>
+
+        <th>Job Title</th>
+
+        <th>Salary</th>
+
+    </tr>
+
+    {% for e in employees %}
+
+    <tr>
+
+        <td>{{ e.name }}</td>
+
+        <td>{{ e.email }}</td>
+
+        <td>{{ e.phone }}</td>
+
+        <td>{{ e.hired_date }}</td>
+
+        <td>{{ e.job_title }}</td>
+
+        <td>{{ e.salary }}</td>
+
+    </tr>
+
+    {% endfor %}
+
+</table>
+
+<br>
+
+<a href="{% url 'add_employee' %}">
+    Back to add employee
+</a>
+
+</body>
+
+</html>

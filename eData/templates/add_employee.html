@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+    <title>Add Employee</title>
+
+</head>
+
+<body>
+
+<a href="{% url 'add_employee' %}">
+    Add employee
+</a> |
+
+<a href="{% url 'high_salary' %}">
+    High salary (>50k)
+</a>
+
+<hr>
+
+<h1>Add Employee</h1>
+
+<form method="POST">
+
+    {% csrf_token %}
+
+    <p>Name: {{ form.name }}</p>
+
+    <p>Email: {{ form.email }}</p>
+
+    <p>Phone: {{ form.phone }}</p>
+
+    <p>Hired date: {{ form.hired_date }}</p>
+
+    <p>Job title: {{ form.job_title }}</p>
+
+    <p>Salary: {{ form.salary }}</p>
+
+    <button type="submit">
+
+        Save
+
+    </button>
+
+</form>
+
+<br>
+
+<a href="{% url 'high_salary' %}">
+
+    View employees with salary > 50,000
+
+</a>
+
+</body>
+
+</html>
